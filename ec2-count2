@@ -1,0 +1,15 @@
+variable "server_names" {
+        type = list
+        default = ["app1-db-server","app1-app-server"]
+}
+
+resource "aws_instance" "myec2" {
+  count  = 2
+  ami           = "ami-01102c5e8ab69fb75"
+  instance_type = "t2.micro"
+  key_name = "MCB4DVS"
+
+  tags = {
+    Name = element(var.server_names,count.index)
+  }
+}
