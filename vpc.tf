@@ -1,3 +1,4 @@
+/* main.tf */
 resource "aws_vpc" "myvpc" {
   cidr_block       = var.vpc_cidr
   instance_tenancy = "default"
@@ -52,12 +53,6 @@ variable "vpc_route_name" {}
 variable "vpc_sub_cidr" {}
 variable "vpc_sub_name" {}
 
-/* ec2 variables */
-
-variable "ami_id" {}
-variable "instance_type" {}
-variable "ec2_key_name" {}
-variable "ec2_name" {}
 
 /* output.tfvars   */
 
@@ -68,7 +63,3 @@ vpc_igw_name="my-vpc-igw"
 vpc_route_name="my-vpc-route"
 vpc_sub_name="my-vpc-sub1"
 vpc_sub_cidr="10.150.10.0/24"
-ami_id="ami-01102c5e8ab69fb75"
-instance_type="t2.micro"
-ec2_key_name="mykey"
-ec2_name="myserver"
